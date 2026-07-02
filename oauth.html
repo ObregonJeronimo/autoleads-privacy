@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Conectando con Autoleads…</title>
+<script>
+  // Puente OAuth de Autoleads.
+  // Meta (en modo Live) exige un redirect HTTPS, no acepta http://localhost.
+  // Esta pagina recibe ese redirect (con ?code=&state=) y lo reenvia al backend
+  // local de Autoleads (http://localhost:8788/oauth/callback), que hace el
+  // intercambio del token con el secreto de la app. No guarda ni ve ningun dato.
+  (function () {
+    var qs = window.location.search || '';
+    var dest = 'http://localhost:8788/oauth/callback' + qs;
+    window.location.replace(dest);
+  })();
+</script>
+</head>
+<body style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0a0e16;color:#e7ecf5;display:grid;place-items:center;height:100vh;margin:0">
+  <div style="text-align:center;padding:24px">
+    <h2 style="margin:0 0 8px">Conectando con Autoleads…</h2>
+    <p style="color:#9fb0c9;margin:0">
+      Si no continúa solo,
+      <a id="lnk" href="#" style="color:#2bd4c0">hacé clic acá</a>.
+      Después podés cerrar esta pestaña.
+    </p>
+  </div>
+  <script>
+    // Fallback manual por si el redirect automatico no dispara.
+    document.getElementById('lnk').href =
+      'http://localhost:8788/oauth/callback' + (window.location.search || '');
+  </script>
+</body>
+</html>
